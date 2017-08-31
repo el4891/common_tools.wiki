@@ -5,3 +5,13 @@
 如果还是不行重启jack ，重启方法 jack-admin start-server<br>
 如果出现 JACK_JAR: unbound variable ， 则 export JACK_JAR=./out/host/linux-x86/framework/jack.jar<br>
 直接运行jack-admin 可以查看jack-admin命令的其他帮助。 例如可以看log listserver等<br>
+
+### 出现Java堆错误
+错误  ：Try increasing heap size with java option '-Xmx<size>'. <br>
+修改build/make/core/config.mk<br>
+APICHECK_COMMAND := $(APICHECK) -JXmx2048m -J"classpath $(APICHECK_CLASSPATH)"<br>
+或者：<br>
+export JACK_SERVER_VM_ARGUMENTS="-Dfile.encoding=UTF-8 -XX:+TieredCompilation -Xmx4g"<br>
+然后重启javck server<br>
+./prebuilts/sdk/tools/jack-admin kill-server<br>
+./prebuilts/sdk/tools/jack-admin start-server<br>
