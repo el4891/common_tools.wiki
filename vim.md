@@ -4,6 +4,7 @@ vimgrep 字串 %             在当前打开文件中查找 <br>
 vimgrep 字串 *             在当前目录下查找所有<br>
 vimgrep 字串 **            在当前目录及子目录下查找所有<br>
 vimgrep 字串 *.c           查找当前目录下所有.c文件<br>
+vimgrep 字串 **/*.c        查找当前目录及子目录下所有.c文件<br>
 vimgrep 字串 **/*          只查找子目录<br>
 
 cn                查找下一个<br>
